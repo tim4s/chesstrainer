@@ -10,7 +10,7 @@
   const lies = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, merke = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 
   /* ---------- Fortschritt: ein Dokument je Aufgabe (k-…, c-…, e-…) und je Tag (t-…) ---------- */
-  /* Bereiche: o-… Eröffnung, s-… Endspiel, w-taktik Wertung, p-… Taktikkarten */
+  /* g-… eingefügte Partie, r-… fertige Partieanalyse (analyse.js). Bereiche: o-… Eröffnung, s-… Endspiel, w-taktik Wertung, p-… Taktikkarten */
   let daten = lies("zc-daten", {}), ablage = null, bereit = false; const offen = new Set(lies("zc-offen", [])), laeuft = new Set();
   const hole = id => daten[id] || {};
   function sichere(id, werte) { daten = { ...daten, [id]: { ...hole(id), ...werte } }; offen.add(id); merke("zc-daten", daten); merke("zc-offen", [...offen]); schreibe(id); }
@@ -49,7 +49,7 @@
 
   let A = [], T = [], O = [], lauf = null, lfd = 0; const brett = new Brett($("brett"), m => lauf?.zug?.(m)), demo = new Brett($("demo"));
   const seite = t => t > 0 ? "Weiß" : "Schwarz";
-  const zeige = id => { for (const k of ["start", "spiel", "ende"]) $(k).hidden = k !== id; $("nav").hidden = id !== "start"; scrollTo(0, 0); };
+  const zeige = id => { for (const k of ["start", "spiel", "ende", "review"]) $(k).hidden = k !== id; $("nav").hidden = id !== "start"; scrollTo(0, 0); };
   function tafel(meta, titel, text, knoepfe = [], art = "", chance = null) {
     $("meta").textContent = meta; $("titel").textContent = titel; $("titel").className = art; $("text").textContent = text;
     $("chance").hidden = chance === null; if (chance !== null) { $("chance").className = "chance " + art; $("cbar").style.width = chance + "%"; $("czahl").textContent = chance + " %"; }
@@ -78,7 +78,7 @@
     const wt = (new Date().getDay() + 6) % 7; $("woche").innerHTML = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((t, k) => `<div class="${hole("t-" + tag(k - wt)).xp ? "an" : ""}">${fig("wp")}${t}</div>`).join("");
     $("ton").textContent = ton ? "Ton an" : "Ton aus";
     const a = A.length && waehleAufgaben(1)[0]; if (a) { const p = new Pos(a.f); demo.dreh(p.t > 0); demo.setze(p); }
-    zeigTaktik(); zeigEroeffnung(); zeigEndspiel(); zeigFehler();
+    zeigTaktik(); zeigEroeffnung(); zeigEndspiel(); zeigFehler(); window.zeigAnalyse?.();
   }
   function zeigTaktik() {
     const w = wertung(), m = MOTIVE.find(q => q.id === offenM); $("t-liste").hidden = !!m; $("t-detail").hidden = !m;
@@ -263,6 +263,7 @@
   $("nav").onclick = e => { const b = e.target.closest("button"); if (b) wechsle(b.dataset.t); };
   $("start").addEventListener("click", e => { const d = e.target.closest("[data-m],[data-e],[data-p],[data-a],[data-z]")?.dataset; if (!d) return; if (d.z) { offenE = offenM = null; heim(); } else if (d.m) { offenM = d.m; heim(); } else if (d.e) { offenE = d.e; heim(); } else if (d.a) fehlerRunde(d.a); else if (d.p) { const q = ENDSPIELE.find(x => x.id === d.p); endspiel({ fen: q.fen, ich: new Pos(q.fen).t, ziel: q.ziel, max: q.max, id: "s-" + q.id, titel: q.name, text: q.text, zurueck: heim }); } });
   $("ton").onclick = () => { ton = !ton; merke("zc-ton", ton); $("ton").textContent = ton ? "Ton an" : "Ton aus"; klang("zug"); };
+  window.Kern = { $, hole, sichere, alle: () => daten, klang, fig, esc, zeige, heim, denke, tag };
   demo.dreh(true); demo.setze(new Pos(START)); zeigStart(); verbinde().catch(() => meldung("Dein Fortschritt liegt nur auf diesem Gerät."));
   const lade = (f, tu) => fetch(f).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(j => { tu(j); if (!$("start").hidden) zeigStart(); }).catch(() => meldung("Ein Teil der Aufgaben konnte nicht geladen werden. Lade die Seite neu."));
   lade("aufgaben.json", j => { A = j; }); lade("eroeffnungen.json", j => { O = j; }); lade("taktik.json", j => { T = j; });
