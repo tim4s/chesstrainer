@@ -38,6 +38,7 @@ class Brett {
     if (L.length === 1) { this.onMove(L[0]); return true; }
     const w = document.createElement("div"); w.className = "wahl"; const t = this.pos.t > 0 ? "w" : "b";
     w.innerHTML = [[5, "q", "Dame"], [4, "r", "Turm"], [3, "b", "Läufer"], [2, "n", "Springer"]].map(([p, c, n]) => `<button data-p="${p}" aria-label="${n}"><svg viewBox="0 0 40 40"><use href="#${t + c}"/></svg></button>`).join("");
-    w.addEventListener("click", e => { const b = e.target.closest("button"); e.stopPropagation(); w.remove(); if (b) this.onMove(L.find(m => m.pr === +b.dataset.p)); else { this.ordne(); this.waehle(-1); } }); this.el.append(w); this.ordne(); return true;
+    let auf = false; w.addEventListener("pointerdown", () => { auf = true; }); // der Klick, der die Auswahl geöffnet hat, zählt nicht
+    w.addEventListener("click", e => { const b = e.target.closest("button"); e.stopPropagation(); if (!auf && !b) return; w.remove(); if (b) this.onMove(L.find(m => m.pr === +b.dataset.p)); else { this.ordne(); this.waehle(-1); } }); this.el.append(w); this.ordne(); return true;
   }
 }

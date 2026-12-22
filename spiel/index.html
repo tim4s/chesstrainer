@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zweite Chance</title>
-<meta name="claude:search" content="Schachspiel zum Üben auf dem Handy oder Computer. Man löst Stellungen aus eigenen Partien in Runden mit drei Leben, spielt gewonnene Stellungen gegen einen Computergegner zu Ende und übt Caro-Kann. Petrolfarbene Seite mit Holzbrett, Punkten und Rängen. Auch: Taktiktrainer, Puzzle, Eröffnungstrainer.">
+<meta name="claude:search" content="Schachtrainer als Spiel für Handy und Computer. Man lernt Taktikmotive wie Gabel und Fesselung, übt Eröffnungen für Weiß und Schwarz mit Ziel, Plan und Varianten, spielt Endspiele gegen eine Engine und löst Stellungen aus eigenen Partien. Petrolfarbene Seite mit Holzbrett, Leben, Punkten und Rängen. Auch: Puzzle, Eröffnungstrainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -22,27 +22,36 @@
 <symbol id="bn" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(6.00, 6.00)"><path d="M13.57,2.63 C22.48,3.51 27.57,9.66 27.15,28.12 L7.63,28.12 C7.63,20.21 16.12,22.40 14.42,9.66" stroke="#000000" stroke-width="1.5" fill="#000000" /><path d="M15.27,9.66 C15.59,12.22 10.56,16.14 8.48,17.57 C5.93,19.33 6.09,21.38 4.24,21.09 C3.35,20.26 5.43,18.41 4.24,18.45 C3.39,18.45 4.40,19.53 3.39,20.21 C2.54,20.21 -0.00,21.09 -1.90e-06,16.69 C-1.90e-06,14.93 5.09,6.15 5.09,6.15 C5.09,6.15 6.69,4.48 6.78,3.07 C6.16,2.20 6.36,1.31 6.36,0.43 C7.21,-0.43 8.90,2.63 8.90,2.63 L10.60,2.63 C10.60,2.63 11.26,0.88 12.72,0 C13.57,0 13.57,2.63 13.57,2.63" stroke="#000000" stroke-width="1.5" fill="#000000" /><path d="M2.96,16.25 C2.96,16.50 2.77,16.69 2.54,16.69 C2.31,16.69 2.12,16.50 2.12,16.25 C2.12,16.01 2.31,15.81 2.54,15.81 C2.77,15.81 2.96,16.01 2.96,16.25 Z" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF" /><path d="M7.63,7.46 C7.63,8.19 7.44,8.78 7.21,8.78 C6.97,8.78 6.78,8.19 6.78,7.46 C6.78,6.74 6.97,6.15 7.21,6.15 C7.44,6.15 7.63,6.74 7.63,7.46 L7.63,7.46 Z" stroke="#FFFFFF" stroke-width="1.49" fill="#FFFFFF" transform="translate(7.21, 7.46) rotate(30.00) translate(-7.21, -7.46) " /><path d="M15.73,2.98 L15.35,4.26 L15.78,4.39 C18.45,5.27 20.57,6.58 22.48,10.32 C24.39,14.06 25.24,19.38 24.81,28.12 L24.77,28.56 L26.68,28.56 L26.72,28.12 C27.15,19.28 25.98,13.31 23.96,9.36 C21.95,5.42 19.05,3.53 16.17,3.07 L15.73,2.98 Z" fill="#FFFFFF" /></g></symbol>
 <symbol id="br" viewBox="0 0 40 40"><g stroke-linecap="round" stroke-linejoin="round" transform="translate(9.00, 8.00)"><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="0 26 22 26 22 23.4 0 23.4" /><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="2.85 19.93 4.07 17.76 17.92 17.76 19.14 19.93" /><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="2.44 23.4 2.44 19.93 19.55 19.93 19.55 23.4" /><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="4.07 17.76 4.07 6.5 17.92 6.5 17.92 17.76" /><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="4.07 6.5 1.62 4.33 20.37 4.33 17.92 6.5" /><polygon stroke="#000000" stroke-width="1.5" fill="#000000" points="1.62 4.33 1.62 0 4.88 0 4.88 1.73 8.96 1.73 8.96 0 13.03 0 13.03 1.73 17.11 1.73 17.11 0 20.37 0 20.37 4.33" /><polyline stroke="#FFFFFF" points="2.44 22.96 19.55 22.96 19.55 22.96" /><line x1="3.25" y1="19.5" x2="18.74" y2="19.5" stroke="#FFFFFF" /><line x1="4.07" y1="17.76" x2="17.92" y2="17.76" stroke="#FFFFFF" /><line x1="4.07" y1="6.5" x2="17.92" y2="6.5" stroke="#FFFFFF" /><line x1="1.62" y1="4.33" x2="20.37" y2="4.33" stroke="#FFFFFF" /></g></symbol>
 <symbol id="bp" viewBox="0 0 40 40"><g transform="translate(10.00, 8.00)" fill="#000000" stroke="#000000" stroke-linecap="round" stroke-width="1.5"><path d="M10,0 C8.15,0 6.66,1.50 6.66,3.35 C6.66,4.10 6.90,4.78 7.31,5.35 C5.69,6.29 4.58,8.04 4.58,10.06 C4.58,11.76 5.36,13.28 6.59,14.28 C4.09,15.17 0.41,18.93 0.41,25.58 L19.58,25.58 C19.58,18.93 15.90,15.17 13.40,14.28 C14.63,13.28 15.41,11.76 15.41,10.06 C15.41,8.04 14.30,6.29 12.68,5.35 C13.09,4.78 13.33,4.10 13.33,3.35 C13.33,1.50 11.84,0 10,0 Z" /></g></symbol></defs></svg>
+<nav id="nav"><button data-t="heute"><svg viewBox="0 0 40 40"><use href="#wk"/></svg>Heute</button><button data-t="taktik"><svg viewBox="0 0 40 40"><use href="#wn"/></svg>Taktik</button><button data-t="eroeffnung"><svg viewBox="0 0 40 40"><use href="#wp"/></svg>Eröffnung</button><button data-t="endspiel"><svg viewBox="0 0 40 40"><use href="#wr"/></svg>Endspiel</button><button data-t="fehler"><svg viewBox="0 0 40 40"><use href="#wb"/></svg>Fehler</button></nav>
 <main id="start">
-  <div class="kopf"><span class="big" id="serie">Willkommen</span><button class="plain" id="ton">Ton an</button></div>
-  <section class="held">
-    <div class="text">
-      <h1>Zweite Chance</h1>
-      <p>Diese Stellungen hast du schon einmal verspielt. Finde jetzt den besseren Zug und bring den Bauern bis zur Dame.</p>
-      <div class="rang"><svg><use id="rangfig" href="#wp"/></svg><div><h3 id="rangname">Bauer</h3><p id="rangtext"></p><div class="bar"><i id="rangbar"></i></div></div></div>
-      <button class="go" id="los">Runde starten</button>
-      <p id="faellig"></p>
-    </div>
-    <div class="brettbox"><div class="brett" id="demo"></div></div>
-  </section>
-  <section class="modi">
-    <button class="modus" id="m-end"><svg><use href="#bk"/></svg><h3>Endgegner</h3><span id="t-end"></span></button>
-    <button class="modus" id="m-caro"><svg><use href="#bp"/></svg><h3>Caro-Kann</h3><span id="t-caro"></span></button>
-  </section>
-  <section class="stand">
-    <div><h2>Was schon sitzt</h2><div id="arten"></div></div>
-    <div><h2>Diese Woche</h2><div class="woche" id="woche"></div></div>
-  </section>
-  <footer><p id="speicher">Dein Fortschritt wird geladen.</p><p>Figuren: Cburnett und Rfc1394, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, bearbeitet von shaack.</p></footer>
+  <div data-tab="heute">
+    <div class="kopf"><span class="big" id="serie">Willkommen</span><button class="plain" id="ton">Ton an</button></div>
+    <section class="held">
+      <div class="text">
+        <h1>Zweite Chance</h1>
+        <p id="faellig"></p>
+        <button class="go" id="los">Tagesrunde starten</button>
+        <div class="rang"><svg><use id="rangfig" href="#wp"/></svg><div><h3 id="rangname">Bauer</h3><p id="rangtext"></p><div class="bar"><i id="rangbar"></i></div></div></div>
+      </div>
+      <div class="brettbox"><div class="brett" id="demo"></div></div>
+    </section>
+    <section class="stand"><h2>Diese Woche</h2><div class="woche" id="woche"></div></section>
+    <footer><p id="speicher">Dein Fortschritt wird geladen.</p><p>Figuren: Cburnett und Rfc1394, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, bearbeitet von shaack. Taktikaufgaben: <a href="https://database.lichess.org/">Lichess</a>, gemeinfrei (CC0).</p></footer>
+  </div>
+  <div data-tab="taktik" hidden>
+    <div id="t-liste"><h1>Taktik</h1><p class="vor">Lerne ein Motiv und übe es, oder löse gemischte Aufgaben.</p><button class="go breit" id="t-misch">Gemischte Taktik</button><p class="vor" id="t-wert"></p><div class="gitter" id="t-motive"></div></div>
+    <div id="t-detail" hidden></div>
+  </div>
+  <div data-tab="eroeffnung" hidden>
+    <div id="e-liste"><h1>Eröffnungen</h1><p class="vor">Such dir eine für Weiß, eine gegen 1. e4 und eine gegen 1. d4. Lern diese drei richtig, bevor du weitere anfängst.</p><h2>Mit Weiß</h2><div class="modi" id="e-w"></div><h2>Mit Schwarz</h2><div class="modi" id="e-b"></div></div>
+    <div id="e-detail" hidden></div>
+  </div>
+  <div data-tab="endspiel" hidden><h1>Endspiele</h1><p class="vor">Spiel die Stellung gegen die Engine zu Ende.</p><div class="modi" id="s-liste"></div></div>
+  <div data-tab="fehler" hidden>
+    <h1>Deine Fehler</h1><p class="vor">Stellungen aus deinen eigenen Partien, in denen du damals danebengegriffen hast.</p><button class="go breit" id="f-los">Gemischte Runde</button>
+    <div class="modi"><button class="modus" id="m-end"><svg><use href="#bk"/></svg><h3>Endgegner</h3><span id="t-end"></span></button></div>
+    <h2>Nach Art üben</h2><div id="arten"></div>
+  </div>
 </main>
 <main id="spiel" hidden>
   <div class="oben"><button id="raus" aria-label="Runde verlassen">✕</button><div class="weg" id="weg"></div><div class="herz" id="herz"></div></div>
@@ -51,7 +60,7 @@
 </main>
 <main id="ende" hidden></main>
 <script src="engine.js"></script>
-<script src="eroeffnung.js"></script>
+<script src="inhalte.js"></script>
 <script src="brett.js"></script>
 <script src="spiel.js"></script>
 </body>

@@ -1,0 +1,206 @@
+# Inhalte der Eröffnungslektionen. Züge in englischer Notation, pruefen.py wandelt um und prüft sie mit Stockfish.
+# schritt = (Titel, Züge bis zur Stellung, Pfeile, Text); linie = (id, Name, Züge, Idee); frage = (Frage, richtig, falsch, falsch)
+E = []
+def neu(**k): E.append(k)
+
+neu(id="italienisch", name="Italienisch", farbe="w", auto=0, tipp="Empfohlen für Weiß",
+ kurz="1. e4 e5 2. Sf3 Sc6 3. Lc4",
+ ziel="Du entwickelst dich schnell, rochierst und übernimmst dann mit c3 und d4 das Zentrum. Der Läufer auf c4 drückt die ganze Zeit auf f7, den schwächsten Punkt von Schwarz.",
+ schritte=[
+  ("Mit Tempo entwickeln","e4 e5 Nf3",["f3e5"],"Der Springer kommt heraus und greift sofort den Bauern e5 an. Schwarz muss darauf reagieren."),
+  ("Den Läufer auf f7 richten","e4 e5 Nf3 Nc6 Bc4",["c4f7"],"f7 wird am Anfang nur vom König gedeckt. Viele Angriffe im Italienischen laufen über dieses Feld."),
+  ("d4 vorbereiten","e4 e5 Nf3 Nc6 Bc4 Bc5 c3",["d2d4","c3d4"],"c3 stützt den Vorstoß d4. Schlägt Schwarz dort, schlägst du mit dem Bauern zurück und hast ein starkes Zentrum."),
+  ("Den König sichern","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O",["f1e1","b1d2"],"Mit d3 deckst du e4. Dann rochierst du, stellst den Turm nach e1 und den Springer nach d2."),
+  ("Der Plan danach","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 Nbd2 h6",["d2f1","f1g3","d3d4"],"Der Springer wandert über f1 nach g3 und schaut auf f5. Wenn alles steht, kommt d4 und das Zentrum gehört dir.")],
+ falle=("Die Falle mit Sd4","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3#","Nach 3... Sd4 sieht e5 ungedeckt aus. Schlägst du zu, greift Dg5 Springer und g2 zugleich an. Hier siehst du, wie schnell es matt wird, wenn du weiter auf Beute gehst. Spiel stattdessen 4. Sxd4."),
+ plan=["Rochieren","Turm nach e1","Springer über d2 und f1 nach g3","d4 durchsetzen"],
+ linien=[
+  ("it-ruhig","Hauptvariante","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 Nbd2","Erst alles entwickeln, dann d4."),
+  ("it-zwei","Schwarz spielt Sf6","e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3","Decke e4 mit d3 und baue dich genauso auf wie in der Hauptvariante."),
+  ("it-d4","Sofort d4","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 O-O","Öffne das Zentrum. Du bekommst schnelle Entwicklung, dafür einen einzelnen Bauern auf d4."),
+  ("it-sd4","Schwarz spielt Sd4","e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O d6 d3","Nimm den Springer und rochiere. Schwarz hat zweimal mit derselben Figur gezogen."),
+  ("it-phil","Schwarz spielt d6","e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O","Gegen d6 greifst du sofort mit d4 das Zentrum an.")],
+ worte={"e4":"Nimmt Raum im Zentrum und öffnet Läufer und Dame.","Nf3":"Entwickelt mit Angriff auf e5.","Bc4":"Zielt auf f7 und macht die Rochade frei.","c3":"Stützt d4 und gibt dem Läufer das Feld c2.","d3":"Deckt e4 und öffnet den Läufer c1.","O-O":"Bringt den König in Sicherheit und den Turm ins Spiel.","Re1":"Deckt e4 und bereitet d4 vor.","Bb3":"Zieht den Läufer vorsorglich zurück, bevor ihn ein Springer oder Bauer angreift.","Nbd2":"Der Springer ist auf dem Weg über f1 nach g3.","d4":"Greift das Zentrum an und öffnet Linien.","Nxd4":"Schlägt zurück und steht stark im Zentrum.","Be2":"Entwickelt den Läufer und macht die Rochade frei.","Nc3":"Entwickelt und deckt e4.","cxd4":"Schlägt zurück und behält Bauern im Zentrum.","Bd2":"Wehrt das Schach ab und bietet den Tausch an.","Nbxd2":"Schlägt zurück und entwickelt den Springer.","exd5":"Löst die Spannung, Schwarz muss mit dem Springer zurückschlagen."},
+ fragen=[("Warum spielt Weiß c3?","Um d4 mit einem Bauern zu stützen","Um den Springer nach c3 zu bringen","Um den Läufer c5 anzugreifen"),
+  ("Auf welches Feld zielt der Läufer von c4?","f7","h7","d8"),
+  ("Was ist dein großes Ziel, wenn alle Figuren entwickelt sind?","d4 durchsetzen","Die Damen tauschen","Den Bauern a4 vorschieben")])
+
+neu(id="london", name="Londoner System", farbe="w", auto=0, tipp="Leicht zu lernen",
+ kurz="1. d4 d5 2. Lf4",
+ ziel="Du baust ein festes Dreieck aus Bauern auf c3, d4 und e3 und stellst den Läufer vorher nach f4. Danach setzt du einen Springer nach e5 und greifst den König an.",
+ schritte=[
+  ("Erst der Läufer","d4 d5 Bf4",["c1f4"],"Der Läufer muss vor e3 heraus. Sonst sperrt ihn dein eigener Bauer ein."),
+  ("Das Dreieck","d4 d5 Bf4 Nf6 e3 c5 c3",["c3d4","e3d4"],"c3 und e3 decken d4. Dieses Zentrum bekommt Schwarz kaum kaputt."),
+  ("Der Läufer weicht aus","d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3",["h2g3","h1h7"],"Tauscht Schwarz auf g3, schlägst du mit dem h-Bauern. Dann ist die h-Linie für deinen Turm offen."),
+  ("Auf h7 zielen","d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3",["d3h7"],"Von d3 schaut der Läufer auf h7, neben den schwarzen König."),
+  ("Der Plan danach","d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6",["f3e5","f2f4"],"Springer nach e5, dann f4 zur Unterstützung. Von dort startet der Angriff auf den König.")],
+ falle=("Das Englund-Gambit","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1#","Nach 5... Dxb2 darfst du die Dame nicht mit Lc3 angreifen. Lb4 kostet dich dann viel Material, und nach 7. Dd2 ist es sogar matt. Richtig ist 6. Sc3."),
+ plan=["Läufer nach d3","Rochieren","Springer nach e5","f4 zur Unterstützung"],
+ linien=[
+  ("lo-haupt","Hauptvariante","d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3","Baue das Dreieck und entwickle dann alle Figuren."),
+  ("lo-db6","Schwarz greift b2 an","d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 Nf6 Nd2","Auf Db6 stellst du deine Dame gegenüber nach b3."),
+  ("lo-g6","Schwarz spielt g6","d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 Nbd7 O-O","h3 gibt dem Läufer das Feld h2, falls ihn ein Springer angreift."),
+  ("lo-englund","Schwarz spielt e5","d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3","Nimm den Bauern und entwickle dich. Auf Dxb2 kommt Sc3, nie Lc3.")],
+ worte={"d4":"Nimmt Raum und öffnet den Läufer c1.","Bf4":"Der Läufer kommt heraus, bevor e3 ihn einsperrt.","e3":"Stützt d4 und öffnet den Läufer f1.","c3":"Schließt das Dreieck und deckt d4.","Nd2":"Entwickelt, ohne den Bauern c3 zu verstellen.","Ngf3":"Entwickelt und nimmt e5 ins Visier.","Nf3":"Entwickelt und nimmt e5 ins Visier.","Bg3":"Weicht aus und lädt zum Tausch ein, der dir die h-Linie öffnet.","Bd3":"Zielt auf h7 neben dem König.","Qb3":"Deckt b2 und bietet den Damentausch an.","Be2":"Entwickelt und macht die Rochade frei.","h3":"Schafft das Rückzugsfeld h2 für den Läufer.","O-O":"Bringt den König in Sicherheit.","dxe5":"Nimmt den Bauern. Schwarz muss ihn erst zurückgewinnen.","Bd2":"Wehrt das Schach ab. Der Bauer b2 ist nicht wichtig.","Nc3":"Entwickelt und deckt die Figuren. Jetzt droht der schwarzen Dame Gefahr."},
+ fragen=[("Warum kommt der Läufer vor e3 nach f4?","Weil e3 ihn sonst einsperrt","Weil er dort den König schützt","Weil er den Springer f6 fesselt"),
+  ("Was bringt dir der Tausch auf g3?","Eine offene h-Linie für den Turm","Einen Bauern mehr","Einen freien Weg für die Dame nach a4"),
+  ("Welches Feld ist das Ziel deines Springers?","e5","b5","h4")])
+
+neu(id="damengambit", name="Damengambit", farbe="w", auto=0, tipp="Klassiker",
+ kurz="1. d4 d5 2. c4",
+ ziel="Du greifst mit c4 den Bauern d5 an. Gibt Schwarz das Zentrum auf, nimmst du es mit e4 ein. Hält Schwarz fest, machst du dauerhaft Druck auf d5.",
+ schritte=[
+  ("d5 angreifen","d4 d5 c4",["c4d5"],"Das ist kein echtes Opfer. Schlägt Schwarz auf c4, holst du den Bauern mit e3 und Lxc4 zurück."),
+  ("Den Druck erhöhen","d4 d5 c4 e6 Nc3",["c3d5","c4d5"],"Der Springer greift d5 ein zweites Mal an."),
+  ("Den Verteidiger fesseln","d4 d5 c4 e6 Nc3 Nf6 Bg5",["g5f6","f6d5"],"Der Springer f6 deckt d5. Der Läufer fesselt ihn an die Dame und schwächt so diese Deckung."),
+  ("Ruhig entwickeln","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3",["f1d3","a1c1"],"Der Läufer geht nach d3 und der Turm nach c1. Auf der c-Linie wird später gespielt."),
+  ("Der Plan danach","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4",["e3e4","e1g1"],"Hat Schwarz auf c4 geschlagen, rochierst du und spielst e4. Dann hast du das ganze Zentrum.")],
+ falle=("Der gierige Bauer","d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3","Will Schwarz den Bauern c4 mit b5 behalten, spielst du a4 und dann Df3. Die Dame greift den Turm a8 an, und Schwarz verliert mindestens eine Leichtfigur."),
+ plan=["Läufer nach d3","Rochieren","Turm auf die c-Linie","e4 vorbereiten"],
+ linien=[
+  ("dg-ab","Schwarz lehnt ab","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3","Mach Druck auf d5 und stell den Turm auf die c-Linie."),
+  ("dg-an","Schwarz nimmt an","d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5 O-O","Hol den Bauern zurück und rochiere schnell."),
+  ("dg-gier","Schwarz hält den Bauern","d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3","Sprenge die Bauernkette mit a4, dann gewinnt Df3 Material."),
+  ("dg-slaw","Schwarz spielt c6","d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4","Mit Sh4 holst du dir den starken Läufer von f5.")],
+ worte={"d4":"Nimmt Raum im Zentrum.","c4":"Greift d5 von der Seite an.","Nc3":"Entwickelt und erhöht den Druck auf d5.","Bg5":"Fesselt den Springer, der d5 deckt.","e3":"Stützt d4 und öffnet den Läufer f1.","Nf3":"Entwickelt und bereitet die Rochade vor.","Rc1":"Stellt den Turm auf die Linie, die sich bald öffnet.","Bd3":"Entwickelt den Läufer und schaut auf h7.","Bxc4":"Holt den Bauern zurück, der Läufer steht gleich gut.","O-O":"Bringt den König in Sicherheit.","a4":"Greift die Bauernkette an, bevor Schwarz sie festigt.","axb5":"Öffnet die a-Linie und räumt den Schutz weg.","Qf3":"Greift den Turm a8 an. Schwarz kann ihn nicht ohne Verlust retten.","Nh4":"Greift den Läufer an. Du bekommst das Läuferpaar."},
+ fragen=[("Warum ist c4 kein echtes Opfer?","Weil du den Bauern leicht zurückbekommst","Weil Schwarz ihn nicht schlagen darf","Weil du dafür sofort Matt drohst"),
+  ("Warum steht der Läufer auf g5?","Er fesselt den Springer, der d5 deckt","Er schützt den Königsflügel","Er bereitet h4 vor"),
+  ("Welcher Vorstoß ist dein Ziel, wenn Schwarz auf c4 schlägt?","e4","g4","b4")])
+
+neu(id="e4rest", name="1. e4 gegen alles andere", farbe="w", auto=0, tipp="Ergänzt Italienisch",
+ kurz="Sizilianisch, Französisch, Skandinavisch, Caro-Kann",
+ ziel="Nicht jeder antwortet mit 1... e5. Du nimmst dir in allen Fällen mit d4 das Zentrum und entwickelst dich schneller als Schwarz.",
+ schritte=[
+  ("Skandinavisch: Tempo gewinnen","e4 d5 exd5 Qxd5 Nc3",["c3d5"],"Die Dame ist zu früh draußen. Du greifst sie mit einem Entwicklungszug an und gewinnst Zeit."),
+  ("Französisch: Raum nehmen","e4 e6 d4 d5 e5",["e5f6","e5d6"],"Der Bauer auf e5 nimmt dem Springer das Feld f6 und sperrt den Läufer c8 hinter e6 ein."),
+  ("Französisch: d4 halten","e4 e6 d4 d5 e5 c5 c3",["c3d4"],"Schwarz greift immer d4 an. Deine Aufgabe ist, diesen Bauern zu halten."),
+  ("Sizilianisch: Zentrum bauen","e4 c5 c3",["d2d4","c3d4"],"Mit c3 bereitest du d4 vor. So brauchst du keine lange Theorie."),
+  ("Caro-Kann: Raum und Entwicklung","e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2",["e1g1","c1e3"],"Du hast mehr Raum. Rochiere und stütze d4, denn Schwarz greift bald mit c5 an.")],
+ falle=("Der vergiftete Bauer d4","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+","Schlägt Schwarz im Französischen zu gierig auf d4, gewinnt das Schach auf b5 die Dame. Sie steht dann ungedeckt vor deiner eigenen Dame."),
+ plan=["Zentrum halten","Alle Leichtfiguren entwickeln","Rochieren","Am Königsflügel angreifen"],
+ linien=[
+  ("e4-skan","Skandinavisch","e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2","Gewinne Zeit gegen die Dame und stell mit Ld2 einen Abzug auf sie auf."),
+  ("e4-franz","Französisch","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3","Halte d4. Mit a3 bereitest du b4 vor und nimmst Raum am Damenflügel."),
+  ("e4-siz-d5","Sizilianisch mit d5","e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Bd3","Baue das Zentrum mit c3 und d4 auf und entwickle dich."),
+  ("e4-siz-sf6","Sizilianisch mit Sf6","e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4","Jage den Springer mit e5 und nimm dir dann das Zentrum."),
+  ("e4-caro","Caro-Kann","e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3","Nimm Raum mit e5 und stütze d4.")],
+ worte={"e4":"Nimmt Raum im Zentrum.","exd5":"Schlägt und lockt die Dame früh heraus.","Nc3":"Entwickelt und greift die Dame an.","d4":"Nimmt sich das Zentrum.","Nf3":"Entwickelt und stützt d4.","Bc4":"Entwickelt den Läufer auf eine aktive Diagonale.","Bd2":"Droht, den Springer mit Angriff auf die Dame wegzuziehen.","e5":"Gewinnt Raum und nimmt Schwarz das Feld f6.","c3":"Stützt d4.","a3":"Bereitet b4 vor.","Bd3":"Entwickelt und zielt auf h7.","cxd4":"Schlägt zurück und behält das Zentrum.","Be2":"Entwickelt und macht die Rochade frei.","Be3":"Stützt d4 gegen den Angriff c5."},
+ fragen=[("Was ist der Nachteil von 2... Dxd5 im Skandinavischen?","Die Dame wird mit Sc3 angegriffen und verliert Zeit","Schwarz verliert einen Bauern","Schwarz kann nicht mehr rochieren"),
+  ("Welchen Bauern musst du im Französischen halten?","d4","a2","g2"),
+  ("Wozu dient c3 gegen Sizilianisch?","Es bereitet d4 vor","Es verhindert die Rochade","Es deckt e4")])
+
+neu(id="caro", name="Caro-Kann", farbe="b", auto=4, tipp="Empfohlen gegen 1. e4",
+ kurz="1. e4 c6 2. d4 d5",
+ ziel="Du greifst das Zentrum mit d5 an und stützt es mit c6. Anders als im Französischen kommt dein Läufer von c8 nach f5 oder g4, bevor du e6 spielst. Du bekommst eine feste Stellung und konterst mit c5.",
+ schritte=[
+  ("d5 vorbereiten","e4 c6",["c6d5","d7d5"],"Mit c6 kannst du auf d5 mit einem Bauern zurückschlagen. Deine Dame muss nicht früh heraus."),
+  ("Das Zentrum angreifen","e4 c6 d4 d5",["d5e4"],"Weiß muss sich entscheiden: vorrücken, tauschen oder decken."),
+  ("Der Läufer zuerst","e4 c6 d4 d5 e5 Bf5",["c8f5"],"Das ist der wichtigste Zug. Erst der Läufer, dann e6. Sonst bleibt er eingesperrt."),
+  ("Der Konter c5","e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5",["c5d4"],"Greife die Bauernkette bei d4 an. Fällt d4, wird auch e5 schwach."),
+  ("Der Plan danach","e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O Nbc6",["e7f5","c6d4","f5e4"],"Deine Springer machen Druck auf d4. Tausche Figuren, denn mit weniger Raum hilft dir jeder Tausch.")],
+ falle=("Matt im sechsten Zug","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#","Der Bauer e7 ist durch die Dame auf e2 gefesselt und kann nicht schlagen. Mit 4... Lf5 kommst du gar nicht erst in diese Falle."),
+ plan=["Läufer vor e6 herausbringen","c5 spielen","Druck auf d4 machen","Rochieren"],
+ linien=[
+  ("vor-sf3","Vorstoß mit Sf3","e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O Nbc6","Erst der Läufer nach f5, dann e6. Danach greifst du mit c5 das Zentrum an."),
+  ("vor-ld3","Vorstoß mit Ld3","e4 c6 d4 d5 e5 Bf5 Bd3 Bxd3 Qxd3 e6 Nf3 c5 c3 Nc6 O-O Nge7","Tausche die Läufer. Danach kommt wieder c5."),
+  ("vor-sc3","Vorstoß mit g4","e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5","Weiß jagt deinen Läufer. Du gehst zurück, konterst mit c5 und stoppst die Bauern mit h5."),
+  ("vor-h4","Vorstoß mit h4","e4 c6 d4 d5 e5 Bf5 h4 h5 Bd3 Bxd3 Qxd3 e6 Nf3 c5","Auf h4 antwortest du h5, sonst wird dein Läufer nach g4 und h5 eingeengt."),
+  ("ab-sc3","Abtausch mit Sc3","e4 c6 d4 d5 exd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bb5 Bg4 h3 Bxf3 Qxf3 e6","Entwickle Springer und Läufer, bevor du e6 spielst."),
+  ("ab-ld3","Abtausch mit Ld3","e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7","Der Läufer geht nach g4. Auf Db3 deckst du b7 mit der Dame von d7."),
+  ("kl-h4","Hauptvariante mit h4","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6","Auf h4 brauchst du h6, damit der Läufer das Fluchtfeld h7 hat."),
+  ("kl-sf3","Hauptvariante ruhig","e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7 Bd3 e6 O-O Ngf6","Schlage auf e4, entwickle den Läufer mit Tempo und dann die Springer."),
+  ("f3","Fantasie mit f3","e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7","Mit e6 und Lb4 hältst du das Zentrum und fesselst den Springer."),
+  ("zw-sc3","Zweispringer","e4 c6 Nf3 d5 Nc3 Bg4 h3 Bxf3 Qxf3 e6","Fessle den Springer, tausche ihn und stell dich dann mit e6 stabil auf."),
+  ("zw-ab","Sf3 und Abtausch","e4 c6 Nf3 d5 exd5 cxd5 d4 Nc6 Bb5 Nf6 O-O Bg4 c3 e6","Gleiches Muster wie im Abtausch: Springer raus, Läufer nach g4, dann e6."),
+  ("lc4","Früher Läufer c4","e4 c6 Bc4 d5 exd5 cxd5 Bb3 Nc6 d4 Nf6 Nf3 Bg4 O-O e6","Mit d5 greifst du den Läufer an und nimmst dir das Zentrum.")],
+ worte={"Bf5":"Der Läufer kommt heraus, bevor e6 ihn einsperrt.","e6":"Stützt d5 und öffnet den Läufer f8.","c5":"Greift die weiße Bauernkette bei d4 an.","cxd4":"Löst die Spannung und macht d4 zum Ziel.","Ne7":"Lässt f6 frei und schaut auf f5.","Nge7":"Geht nach e7, weil f6 vom Bauern e5 bewacht wird.","Nbc6":"Greift d4 an und entwickelt.","Nc6":"Entwickelt und greift d4 an.","Bxd3":"Tauscht den Läufer, den Weiß dir anbietet.","Bg6":"Weicht aus und bleibt auf der starken Diagonale.","h5":"Stoppt die weißen Bauern am Königsflügel.","cxd5":"Schlägt mit dem Bauern zurück, das Zentrum bleibt fest.","Nf6":"Entwickelt und kämpft um e4.","Bg4":"Bringt den Läufer vor e6 heraus und fesselt oder stört.","Bxf3":"Tauscht den Verteidiger von d4.","Qd7":"Deckt b7 gegen die Dame auf b3.","dxe4":"Schlägt im Zentrum, bevor Weiß weiter aufbaut.","h6":"Schafft das Fluchtfeld h7 für den Läufer.","Nd7":"Entwickelt und deckt f6 und e5.","Bh7":"Rettet den Läufer vor dem Bauern h5.","Ngf6":"Entwickelt den zweiten Springer und bereitet die Rochade vor.","Bb4":"Fesselt den Springer c3 und schwächt e4.","d5":"Greift das Zentrum an."},
+ fragen=[("Was machst du im Vorstoß vor e6?","Den Läufer nach f5 bringen","Die Dame nach b6 stellen","Rochieren"),
+  ("Mit welchem Bauern greifst du das weiße Zentrum an?","c5","g5","a5"),
+  ("Warum helfen dir Tauschaktionen im Vorstoß?","Weil du weniger Raum hast","Weil Weiß dann Bauern verliert","Weil Türme besser als Springer sind")])
+
+neu(id="offen", name="Offenes Spiel mit 1... e5", farbe="b", auto=2, tipp="Aktiv gegen 1. e4",
+ kurz="1. e4 e5",
+ ziel="Du hältst den Bauern e5, entwickelst dich so schnell wie Weiß und rochierst früh. Im richtigen Moment befreist du dich mit d5.",
+ schritte=[
+  ("Gleich viel Raum","e4 e5 Nf3 Nc6",["c6e5"],"Der Springer deckt e5 und entwickelt sich dabei."),
+  ("Gegen Italienisch","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6",["f6e4"],"Dein Springer greift e4 an. Weiß muss decken und kommt langsamer zu d4."),
+  ("Gegen Spanisch","e4 e5 Nf3 Nc6 Bb5 a6",["a6b5"],"Mit a6 fragst du den Läufer sofort, was er will. Später vertreibst du ihn mit b5."),
+  ("Den König sichern","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O",["c8e6","a7a6"],"Mit offenem Zentrum ist ein König in der Mitte in Gefahr. Rochiere früh."),
+  ("Der Plan danach","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8",["d6d5","c8e6"],"Bringe den Läufer nach e6 und bereite d5 vor. Gelingt d5, hast du volles Gegenspiel.")],
+ falle=("Der Angriff auf f7","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+","Nach 4. Sg5 d5 5. exd5 ist Sxd5 gefährlich: Weiß opfert auf f7 und jagt deinen König. Spiel 5... Sa5."),
+ plan=["Rochieren","Läufer nach e6","Turm nach e8","d5 durchsetzen"],
+ linien=[
+  ("of-ital","Italienisch","e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6","Entwickeln, rochieren und dem Läufer das Feld a7 geben."),
+  ("of-span","Spanisch","e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6","Vertreibe den Läufer und festige e5 mit d6."),
+  ("of-schott","Schottisch","e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5","Greife e4 an. Auf e5 fesselt deine Dame den Bauern."),
+  ("of-sg5","Angriff mit Sg5","e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6","Schließe die Diagonale mit d5 und spiel dann Sa5, nicht Sxd5."),
+  ("of-schaefer","Schäfermatt abwehren","e4 e5 Qh5 Nc6 Bc4 g6 Qf3 Nf6","Decke e5, wehre das Matt mit g6 ab und entwickle dich mit Tempo.")],
+ worte={"Nc6":"Deckt e5 und entwickelt.","Bc5":"Entwickelt den Läufer aktiv und schaut auf f2.","Nf6":"Entwickelt und greift e4 an.","d6":"Festigt e5 und öffnet den Läufer c8.","O-O":"Bringt den König in Sicherheit.","a6":"Nimmt Weiß das Feld b5 und gibt dem Läufer Platz.","Be7":"Entwickelt und bereitet die Rochade vor.","b5":"Vertreibt den Läufer mit Raumgewinn.","exd4":"Löst die Spannung im Zentrum.","bxc6":"Schlägt zum Zentrum hin zurück.","Qe7":"Fesselt den Bauern e5 an den König.","Nd5":"Stellt den Springer ins Zentrum.","d5":"Schließt die Diagonale des Läufers nach f7.","Na5":"Greift den Läufer c4 an und vermeidet das Opfer auf f7.","c6":"Wehrt das Schach mit Angriff auf den Läufer ab.","g6":"Wehrt das Matt ab und greift die Dame an."},
+ fragen=[("Womit befreist du dich im Mittelspiel?","Mit d5","Mit h5","Mit Kf8"),
+  ("Was spielst du nach 4. Sg5 d5 5. exd5?","Sa5","Sxd5","Dxd5"),
+  ("Warum rochierst du im offenen Spiel früh?","Weil das Zentrum schnell offen ist","Weil du sonst Punkte verlierst","Weil der Turm h8 ungedeckt ist")])
+
+neu(id="franz", name="Französisch", farbe="b", auto=4, tipp="Fest und kämpferisch",
+ kurz="1. e4 e6 2. d4 d5",
+ ziel="Du lässt Weiß Raum und greifst dann seine Bauernkette von der Seite an: erst mit c5, später mit f6. Der Preis ist ein schwacher Läufer auf c8.",
+ schritte=[
+  ("Das Zentrum angreifen","e4 e6 d4 d5",["d5e4"],"e6 stützt d5. Weiß muss sich um e4 kümmern."),
+  ("Die Kette am Fuß angreifen","e4 e6 d4 d5 e5 c5",["c5d4"],"Die weiße Kette steht auf d4 und e5. Greife immer d4 an, denn d4 trägt e5."),
+  ("Druck auf d4","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",["c6d4","b6d4","b6b2"],"Bauer, Springer und Dame greifen d4 an. Die Dame schaut auch auf b2."),
+  ("Der Problemläufer","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7",["c8d7","e7f5"],"Der Läufer c8 steht hinter e6. Bring ihn über d7 ins Spiel. Der Springer geht nach f5 und greift d4 an."),
+  ("Der Plan danach","e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6",["f6e5"],"Mit f6 greifst du auch die Spitze der Kette an. Danach öffnet sich die f-Linie für deinen Turm.")],
+ falle=("Nicht zu früh auf d4 schlagen","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+","Gegen Ld3 sieht d4 frei aus. Schlägst du zweimal, verlierst du nach Lb5+ die Dame. Spiel zuerst 7... Ld7."),
+ plan=["c5 spielen","Druck auf d4 machen","Läufer über d7 aktivieren","f6 vorbereiten"],
+ linien=[
+  ("fr-vor","Vorstoß","e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nge7","Greife d4 mit allem an, was du hast."),
+  ("fr-ab","Abtausch","e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O","Dein Läufer c8 ist frei. Entwickle dich einfach und rochiere."),
+  ("fr-sc3","Klassisch mit e5","e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5","Zieh den Springer zurück und greife dann d4 an."),
+  ("fr-lg5","Klassisch mit Lg5","e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O","Löse die Fesselung mit Le7 und tausche die Läufer."),
+  ("fr-sd2","Tarrasch mit Sd2","e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6","Erst c5, dann f6. So greifst du die Kette von beiden Seiten an.")],
+ worte={"c5":"Greift d4 an, den Fuß der Kette.","Nc6":"Entwickelt und erhöht den Druck auf d4.","Qb6":"Greift d4 und b2 an.","cxd4":"Tauscht und macht d4 zum festen Ziel.","Nge7":"Der Springer will nach f5, um d4 anzugreifen.","exd5":"Schlägt zurück und öffnet den Läufer c8.","Nf6":"Entwickelt und greift e4 an.","Bd6":"Entwickelt den Läufer aktiv.","O-O":"Bringt den König in Sicherheit.","Nfd7":"Weicht aus und unterstützt c5.","Bc5":"Entwickelt mit Druck auf d4.","Be7":"Löst die Fesselung.","Qxe7":"Schlägt zurück und entwickelt die Dame.","f6":"Greift die Spitze der Kette an."},
+ fragen=[("Welchen Bauern der weißen Kette greifst du zuerst an?","d4","e5","g2"),
+  ("Welche Figur ist im Französischen dein Sorgenkind?","Der Läufer c8","Der Springer g8","Der Turm h8"),
+  ("Welcher Zug greift die Spitze der Kette an?","f6","b6","h6")])
+
+neu(id="slaw", name="Slawisch", farbe="b", auto=2, tipp="Empfohlen gegen 1. d4",
+ kurz="1. d4 d5 2. c4 c6",
+ ziel="Du stützt d5 mit c6 und hältst dabei den Weg für den Läufer c8 frei. Die Bauern stehen fast wie im Caro-Kann, deshalb passt beides gut zusammen.",
+ schritte=[
+  ("d5 fest stützen","d4 d5 c4 c6",["c6d5"],"Anders als e6 sperrt c6 deinen Läufer nicht ein. Auf cxd5 schlägst du mit dem Bauern zurück."),
+  ("Den Springer entwickeln","d4 d5 c4 c6 Nf3 Nf6",["f6d5","f6e4"],"Der Springer deckt d5 und kontrolliert e4."),
+  ("Den Bauern nehmen, wenn es passt","d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4",["b7b5"],"Nach Sc3 schlägst du auf c4, denn jetzt droht b5. Weiß verhindert das mit a4."),
+  ("Der Läufer kommt heraus","d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5",["f5e4"],"Der Läufer steht vor der Bauernkette und bewacht e4."),
+  ("Der Plan danach","d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O",["b8d7","c6c5"],"Springer nach d7, dann befreist du dich mit c5 oder e5.")],
+ falle=("Lf5 zu früh","d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3","Hier kommt der Läufer einen Zug zu früh. Die Dame greift b7 und d5 zugleich an, und dir fehlt der Läufer zum Decken. Spiel hier lieber erst e6 oder a6."),
+ plan=["Läufer nach f5","e6 und Rochade","Springer nach d7","c5 oder e5"],
+ linien=[
+  ("sl-haupt","Hauptvariante","d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4","Nimm auf c4 und bring den Läufer vor e6 heraus."),
+  ("sl-e3","Ruhig mit e3","d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6","Ohne Druck auf d5 darf der Läufer sofort nach f5."),
+  ("sl-ab","Abtausch","d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5","Spiegle den Aufbau und bring den Läufer heraus."),
+  ("sl-london","Gegen das Londoner System","d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6","Ohne c4 spielst du c5, greifst d4 an und bietest den Läufertausch an."),
+  ("sl-e3b","Gegen 2. e3","d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 Nf3 Bg4","Weiß hat seinen Läufer c1 eingesperrt. Du bringst deinen heraus.")],
+ worte={"d5":"Nimmt Raum im Zentrum.","c6":"Stützt d5 und lässt den Läufer c8 frei.","Nf6":"Deckt d5 und kontrolliert e4.","dxc4":"Nimmt den Bauern, Weiß braucht Zeit, ihn zurückzuholen.","Bf5":"Bringt den Läufer vor e6 heraus.","e6":"Festigt das Zentrum und öffnet den Läufer f8.","Bb4":"Fesselt den Springer c3 und kämpft um e4.","cxd5":"Schlägt mit dem Bauern zurück.","Nc6":"Entwickelt und greift d4 an.","c5":"Greift d4 an.","Bd6":"Bietet den Tausch des starken Läufers f4 an.","Bg4":"Fesselt den Springer f3."},
+ fragen=[("Was ist der Vorteil von c6 gegenüber e6?","Der Läufer c8 bleibt frei","Der König steht sicherer","Du gewinnst einen Bauern"),
+  ("Was droht nach 4... dxc4?","b5, um den Bauern zu behalten","Matt auf f2","Ein Schach auf b4"),
+  ("Mit welchen Bauernzügen befreist du dich später?","c5 oder e5","g5 oder h5","a5 oder f6")])
+
+neu(id="dga", name="Damengambit abgelehnt", farbe="b", auto=4, tipp="Klassisch gegen 1. d4",
+ kurz="1. d4 d5 2. c4 e6",
+ ziel="Du hältst d5 mit e6 fest, rochierst schnell und löst dann das Problem mit deinem Läufer c8. Der befreiende Vorstoß ist c5.",
+ schritte=[
+  ("d5 festhalten","d4 d5 c4 e6",["e6d5"],"Du gibst das Zentrum nicht auf. Der Preis ist, dass der Läufer c8 erst einmal eingesperrt ist."),
+  ("Die Fesselung lösen","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7",["e7g5"],"Le7 hebt die Fesselung auf. Jetzt deckt der Springer d5 wieder richtig."),
+  ("Schnell rochieren","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O",["f8d8"],"Dein König steht sicher, bevor sich das Zentrum öffnet."),
+  ("Den Läufer befreien","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6",["c8b7","b7d5"],"Mit b6 bekommt der Läufer das Feld b7. Von dort stützt er d5."),
+  ("Der Plan danach","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7 O-O Nbd7",["c7c5","f6e4"],"Greife mit c5 das weiße Zentrum an. Se4 bietet Tausch an und macht dir Platz.")],
+ falle=("Die Elefantenfalle","d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8","Weiß glaubt, der Springer f6 sei gefesselt, und schlägt auf d5. Du nimmst trotzdem und gewinnst am Ende eine Figur."),
+ plan=["Rochieren","b6 und Läufer nach b7","Springer nach d7","c5 durchsetzen"],
+ linien=[
+  ("da-haupt","Hauptvariante","d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 Be2 Bb7","Rochieren, Läufer nach b7, dann c5."),
+  ("da-ab","Abtausch","d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7","Nach dem Tausch ist dein Läufer c8 frei."),
+  ("da-lf4","Weiß spielt Lf4","d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5","Hier geht c5 sofort."),
+  ("da-elefant","Elefantenfalle","d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8","Lass Weiß auf d5 schlagen und nimm trotzdem mit dem Springer.")],
+ worte={"Nf6":"Entwickelt und deckt d5.","Be7":"Löst die Fesselung und bereitet die Rochade vor.","O-O":"Bringt den König in Sicherheit.","h6":"Fragt den Läufer und nimmt h7 aus der Gefahr.","b6":"Macht b7 für den Läufer frei.","Bb7":"Der Läufer steht endlich aktiv und stützt d5.","exd5":"Schlägt zurück und öffnet den Läufer c8.","Nbd7":"Deckt f6 und bereitet c5 vor.","c5":"Greift das weiße Zentrum an.","Nxd5":"Schlägt trotz der Fesselung, denn gleich kommt ein Schach.","Bb4+":"Das Schach gewinnt die Dame zurück.","Bxd2+":"Holt die Dame zurück.","Kxd8":"Nimmt den Läufer. Du hast jetzt eine Figur mehr."},
+ fragen=[("Was ist der Nachteil von e6?","Der Läufer c8 ist eingesperrt","Der König kann nicht rochieren","Der Bauer d5 ist ungedeckt"),
+  ("Wie bringst du den Läufer c8 ins Spiel?","Mit b6 und Lb7","Mit g6 und Lg7","Mit f5"),
+  ("Welcher Vorstoß befreit dich?","c5","h5","f6")])

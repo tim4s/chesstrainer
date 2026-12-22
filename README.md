@@ -19,3 +19,6 @@ python3 analyse/aufgaben.py
 ```
 
 Figuren: Cburnett und Rfc1394, CC BY-SA 3.0, bearbeitet von shaack (cm-chessboard).
+
+Weitere Inhalte: `inhalt/eroeffnungen.py` (Lektionen), `python3 inhalt/pruefen.py` prüft sie mit Stockfish und schreibt `spiel/eroeffnungen.json`.
+`analyse/taktik.py` wählt Aufgaben aus der Lichess-Sammlung (CC0, https://database.lichess.org/).
